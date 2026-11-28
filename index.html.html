@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>dompetkita(Cloud Sync)</title>
+  <title>Dompet-Kita — Keuangan Suami & Istri (Cloud Sync)</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -823,12 +823,15 @@
     // Initialize Firebase safely
     async function initFirebaseCloud() {
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          console.warn('Konfigurasi Cloud tidak tersedia di lingkungan ini; berjalan dalam mode lokal.');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        fbAppId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = {
+          apiKey: "AIzaSyBg0R9YuvTGW5byzkIDQUGwVJe926nqMl0",
+          authDomain: "dompetkita-dcf79.firebaseapp.com",
+          projectId: "dompetkita-dcf79",
+          storageBucket: "dompetkita-dcf79.firebasestorage.app",
+          messagingSenderId: "1081750136036",
+          appId: "1:1081750136036:web:cac579d9edb9f91a9ef8f1"
+        };
+        fbAppId = "dompetkita-dcf79";
 
         const app = initializeApp(firebaseConfig);
         fbAuth = getAuth(app);
